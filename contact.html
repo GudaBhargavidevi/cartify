@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Cartify | Contact</title>
+
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/contact.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+<style>
+
+.contact{
+    width:90%;
+    margin:60px auto;
+}
+
+.contact h1{
+    text-align:center;
+    color:#2563eb;
+    font-size:42px;
+    margin-bottom:40px;
+}
+
+.contact-container{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+}
+
+.contact-info,
+.contact-form{
+    background:#fff;
+    padding:35px;
+    border-radius:12px;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
+
+.contact-info h2,
+.contact-form h2{
+    margin-bottom:25px;
+    color:#2563eb;
+}
+
+.contact-info p{
+    margin-bottom:20px;
+    color:#555;
+    line-height:1.8;
+}
+
+.contact-info i{
+    color:#2563eb;
+    margin-right:10px;
+}
+
+.contact-form form{
+    display:flex;
+    flex-direction:column;
+}
+
+.contact-form input,
+.contact-form textarea{
+    padding:14px;
+    margin-bottom:18px;
+    border:1px solid #ddd;
+    border-radius:8px;
+    outline:none;
+    font-size:16px;
+}
+
+.contact-form textarea{
+    resize:none;
+}
+
+.contact-form button{
+    background:#2563eb;
+    color:#fff;
+    border:none;
+    padding:15px;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+.contact-form button:hover{
+    background:#1d4ed8;
+}
+
+@media(max-width:900px){
+
+.contact-container{
+    grid-template-columns:1fr;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+    <nav class="navbar">
+
+        <div class="logo">
+            <a href="index.html">Cartify</a>
+        </div>
+
+        <ul class="nav-links">
+            <li>
+                <a href="index.html">Home</a>
+            </li>
+
+            <li>
+                <a href="products.html">Products</a>
+            </li>
+
+            <li>
+                <a href="about.html">About</a>
+            </li>
+
+            <li>
+                <a href="contact.html" class="active">Contact</a>
+            </li>
+
+            <li>
+                <a href="cart.html">
+                    🛒 <span id="cart-count">0</span>
+                </a>
+            </li>
+        </ul>
+
+    </nav>
+</header>
+
+<section class="contact">
+
+<h1>Contact Us</h1>
+
+<div class="contact-container">
+
+<div class="contact-info">
+
+<h2>Get In Touch</h2>
+
+<p>
+<i class="fa-solid fa-location-dot"></i>
+Hyderabad, Telangana, India
+</p>
+
+<p>
+<i class="fa-solid fa-phone"></i>
++91 9876543210
+</p>
+
+<p>
+<i class="fa-solid fa-envelope"></i>
+support@cartify.com
+</p>
+
+<p>
+
+Have questions or feedback? We'd love to hear from you. Fill out the form and we'll get back to you as soon as possible.
+
+</p>
+
+</div>
+
+<div class="contact-form">
+
+<h2>Send Message</h2>
+
+<form id="contactForm">
+
+<input
+type="text"
+placeholder="Your Name"
+required>
+
+<input
+type="email"
+placeholder="Your Email"
+required>
+
+<textarea
+rows="6"
+placeholder="Your Message"
+required></textarea>
+
+<button type="submit">
+
+Send Message
+
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+<div class="footer-content">
+
+<h2>Cartify</h2>
+
+<p>Your Everyday Shopping Partner</p>
+
+<p>© 2026 Cartify. All Rights Reserved.</p>
+
+</div>
+
+</footer>
+
+<script>
+
+const cart=JSON.parse(localStorage.getItem("cart"))||[];
+
+let total=0;
+
+cart.forEach(item=>{
+
+total+=item.quantity;
+
+});
+
+document.getElementById("cart-count").textContent=total;
+
+document.getElementById("contactForm").addEventListener("submit",function(e){
+
+e.preventDefault();
+
+alert("Thank you! Your message has been sent.");
+
+this.reset();
+
+});
+
+</script>
+
+</body>
+
+</html>
